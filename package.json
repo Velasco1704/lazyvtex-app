@@ -1,0 +1,41 @@
+{
+  "name": "lazyvtex-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A desktop app for VTEX IO work: isolated VTEX environments, folders with many apps, git, releases, workspaces, Master Data, an API client and Claude Code terminals. One web page that runs as a Claude artifact or inside a native macOS app.",
+  "author": "Daniel Velasco",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "dev": "tsx watch --clear-screen=false --include src scripts/build.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
+    "lint": "eslint . && tsx scripts/check-no-comments.ts && tsx scripts/check-boundaries.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && npm run test:unit && npm run test:smoke && npm run test:e2e",
+    "test:unit": "vitest run --project unit --project dom",
+    "test:smoke": "vitest run --project smoke",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^26.6.11",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "jsdom": "^31.0.1",
+    "monaco-editor": "0.55.1",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

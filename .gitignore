@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.build/
+build/
+macos/Frameworks/
+macos/.build/
+macos/.swiftpm/
+test-results/
+playwright-report/
+dist/
+tests/e2e/shots/

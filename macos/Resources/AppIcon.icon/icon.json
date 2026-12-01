@@ -1,0 +1,34 @@
+{
+  "fill" : {
+    "solid" : "srgb:0.11373,0.14118,0.16863,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : true,
+          "image-name" : "bar.svg",
+          "name" : "bar"
+        },
+        {
+          "glass" : true,
+          "image-name" : "v.svg",
+          "name" : "v"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.4
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "macOS"
+    ]
+  }
+}

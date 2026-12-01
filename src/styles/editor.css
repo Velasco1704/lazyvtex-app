@@ -1,0 +1,416 @@
+.pane:has(> .edpane) {
+  gap: 0;
+  overflow: hidden;
+  padding-bottom: var(--inset-main);
+}
+.edpane {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.edpane.none {
+  background: none;
+  border-style: dashed;
+}
+.edpane.none .edstrip,
+.edpane.none .edhead,
+.edpane.none .edstat {
+  display: none;
+}
+.edstrip {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  height: 40px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+.edtabs {
+  display: flex;
+  align-items: stretch;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.edadd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin: 0 7px;
+  border-radius: 7px;
+  color: var(--mute);
+  transition:
+    background var(--t1) var(--ease),
+    color var(--t1) var(--ease);
+}
+.edadd:hover {
+  background: var(--hover);
+  color: var(--white);
+}
+.edtabs::-webkit-scrollbar {
+  display: none;
+}
+.edtab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  max-width: 280px;
+  padding: 0 var(--inset) 0 var(--inset-main);
+  border-right: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    color var(--t1) var(--ease),
+    background var(--t1) var(--ease);
+}
+.edtab:hover {
+  color: var(--fg);
+  background: var(--hover);
+}
+.edtab.on {
+  color: var(--white);
+  background: var(--deep);
+}
+.edtab.on::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.edtab:focus-visible {
+  outline-offset: -2px;
+}
+.edtab .ednm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.edtab.edpreview .ednm {
+  font-style: italic;
+}
+.edtab.deleted .ednm {
+  color: var(--red);
+  text-decoration: line-through;
+}
+.edtab .edhint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--mute);
+  font-size: 11.5px;
+}
+.edx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  color: var(--mute);
+  opacity: 0;
+  transition:
+    opacity var(--t1) var(--ease),
+    background var(--t1) var(--ease),
+    color var(--t1) var(--ease);
+}
+.edtab:hover .edx,
+.edtab.on .edx,
+.edtab.dirty .edx,
+.edx:focus-visible {
+  opacity: 1;
+}
+.edx:hover {
+  background: var(--raise);
+  color: var(--white);
+}
+.edx .eddot {
+  display: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fg);
+}
+.edx .edxi {
+  display: inline-flex;
+}
+.edtab.dirty .edx .eddot {
+  display: block;
+}
+.edtab.dirty .edx .edxi {
+  display: none;
+}
+.edtab.dirty .edx:hover .eddot {
+  display: none;
+}
+.edtab.dirty .edx:hover .edxi {
+  display: inline-flex;
+}
+.edhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 6px var(--inset) 6px var(--inset-main);
+  border-bottom: 1px solid var(--line);
+}
+.edhead code {
+  font-size: 12px;
+}
+.ednote {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.edbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 8px var(--inset) 8px var(--inset-main);
+  border-bottom: 1px solid #7a5c14;
+  background: #2e2714;
+}
+.edbody {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+}
+.edhost {
+  position: absolute;
+  inset: 0;
+}
+.edhost.plain {
+  display: flex;
+}
+.edplain {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  padding: var(--inset) var(--inset-main);
+  background: var(--deep);
+  color: var(--fg);
+  font: var(--edfont, 12.5px) / var(--edline, 19px) var(--mono);
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  word-spacing: 0;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.edhost.wrap .edplain {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.edplain:focus-visible {
+  outline: 0;
+}
+.edstat {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 var(--inset-main);
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.edlang {
+  margin-right: -6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--soft);
+  transition:
+    color var(--t1) var(--ease),
+    background var(--t1) var(--ease);
+}
+.edlang:hover {
+  background: var(--hover);
+  color: var(--white);
+}
+.edempty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--inset-main);
+  text-align: center;
+}
+.edempty h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+}
+.edempty .row {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.edmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--soft);
+}
+.edlist {
+  max-height: 160px;
+  margin: 14px 0 0;
+  padding: 8px var(--inset);
+  overflow: auto;
+  list-style: none;
+  border-radius: 8px;
+  background: var(--card);
+  font: 12px/20px var(--mono);
+  word-spacing: 0;
+}
+body > div:not([id]):not([class]),
+.monaco-editor,
+.monaco-aria-container {
+  word-spacing: 0;
+}
+.monaco-editor .native-edit-context:focus-visible,
+.monaco-editor .inputarea:focus-visible,
+.monaco-editor textarea:focus-visible,
+.monaco-editor:focus-visible {
+  outline: 0;
+}
+.monaco-inputbox .input.empty {
+  border-radius: 0;
+  text-align: start;
+}
+.monaco-editor .find-widget,
+.monaco-editor .suggest-widget,
+.monaco-editor .monaco-hover,
+.monaco-editor .rename-box,
+.monaco-editor .parameter-hints-widget,
+.quick-input-widget,
+.monaco-menu-container,
+.context-view {
+  box-shadow: none;
+}
+.monaco-editor .find-widget {
+  border: 1px solid var(--glassline);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+}
+.quick-input-widget {
+  border: 1px solid var(--glassline);
+  border-radius: 10px;
+}
+.edviewer,
+.edmdwrap,
+.edcard {
+  position: absolute;
+  inset: 0;
+}
+.edviewer {
+  display: flex;
+  overflow: auto;
+  padding: var(--inset-main);
+}
+.edviewer img {
+  flex-shrink: 0;
+  margin: auto;
+  border-radius: 2px;
+  cursor: zoom-out;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.edviewer.fit img {
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.edtools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.edtools .iconbtn.on {
+  background: var(--raise);
+  color: var(--white);
+}
+.edzoom {
+  min-width: 44px;
+  text-align: center;
+  color: var(--soft);
+  font: 11.5px var(--mono);
+}
+.edview button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 10px;
+  font-weight: 500;
+  color: var(--soft);
+  transition: color var(--t1) var(--ease);
+}
+.edview button:hover:not(.on) {
+  color: var(--white);
+}
+.edview button.on {
+  color: var(--accent);
+}
+.edmdwrap {
+  overflow: auto;
+  padding: 24px clamp(var(--inset-main), 4vw, 40px) 48px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.edcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--inset-main);
+  text-align: center;
+}
+.edcard h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+}
+.edcard code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.edcard .row {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}

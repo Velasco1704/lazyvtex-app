@@ -1,0 +1,4 @@
+.tmount,
+.qterm {
+  background: var(--term-bg, var(--deep));
+}

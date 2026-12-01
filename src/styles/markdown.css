@@ -1,0 +1,386 @@
+.apimd {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  line-height: 19px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.apimd p,
+.apimd ul,
+.apimd ol,
+.apimd pre,
+.apimd blockquote,
+.apimd h3,
+.apimd h4,
+.apimd h5,
+.apimd h6,
+.apimd hr {
+  margin: 0;
+}
+.apimd .h1,
+.apimd .h2,
+.apimd .h3,
+.apimd .h4,
+.apimd .h5,
+.apimd .h6 {
+  font-weight: 600;
+  color: var(--white);
+  overflow-wrap: break-word;
+}
+.apimd .h1,
+.apimd .h2 {
+  font-size: 13.5px;
+  margin-top: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.apimd .h3,
+.apimd .h4,
+.apimd .h5,
+.apimd .h6 {
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+.apimd > :first-child {
+  margin-top: 0;
+}
+.apimd b {
+  color: var(--white);
+  font-weight: 600;
+}
+.apimd i {
+  font-style: italic;
+}
+.apimd del {
+  color: var(--mute);
+  text-decoration-color: var(--mute);
+}
+.apimd a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--tintline);
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: text-decoration-color var(--t1) var(--ease);
+}
+.apimd a:hover {
+  text-decoration-color: var(--accent);
+}
+.apimd code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--raise);
+  font: 0.88em/1.45 var(--mono);
+  color: var(--fg);
+  overflow-wrap: break-word;
+}
+.apimd pre {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  overflow: auto;
+  overflow-wrap: normal;
+  tab-size: 4;
+}
+.apimd pre code {
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: 11.5px/1.55 var(--mono);
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.apimd ul,
+.apimd ol {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 22px;
+}
+.apimd ul {
+  list-style: disc;
+}
+.apimd ul ul {
+  list-style: circle;
+}
+.apimd ul ul ul {
+  list-style: square;
+}
+.apimd ol {
+  list-style: decimal;
+}
+.apimd ol ol {
+  list-style: lower-roman;
+}
+.apimd ol ol ol {
+  list-style: lower-alpha;
+}
+.apimd li::marker {
+  color: var(--mute);
+}
+.apimd li > ul,
+.apimd li > ol,
+.apimd li > pre,
+.apimd li > blockquote,
+.apimd li > .apimdtable {
+  margin-top: 4px;
+}
+.apimd .loose > li + li {
+  margin-top: 4px;
+}
+.apimd .loose > li > p + p,
+.apimd .loose > li > p + ul,
+.apimd .loose > li > p + ol {
+  margin-top: 8px;
+}
+.apimd li.task {
+  list-style: none;
+}
+.apimd li.task > input {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0 7px 0 -21px;
+  vertical-align: -2px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.apimd li.task > input:disabled {
+  opacity: 1;
+}
+.apimd li.task > input::after {
+  left: 4.5px;
+  top: 1.5px;
+  width: 3.5px;
+  height: 7px;
+}
+.apimd li.task > p:first-of-type {
+  display: inline;
+}
+.apimd hr {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background: var(--line);
+}
+.apimd blockquote {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--sel);
+  color: var(--soft);
+}
+.apimd blockquote.info,
+.apimd blockquote.tip,
+.apimd blockquote.important,
+.apimd blockquote.warn,
+.apimd blockquote.danger {
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+  background: var(--panel);
+}
+.apimd blockquote.info {
+  border-left-color: var(--blue);
+}
+.apimd blockquote.tip {
+  border-left-color: var(--green);
+}
+.apimd blockquote.important {
+  border-left-color: var(--accent);
+}
+.apimd blockquote.warn {
+  border-left-color: var(--amber);
+}
+.apimd blockquote.danger {
+  border-left-color: var(--red);
+}
+.apimd .mdalert {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--white);
+}
+.apimd .mdalert::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.apimd .info > .mdalert {
+  color: var(--blue);
+}
+.apimd .tip > .mdalert {
+  color: var(--green);
+}
+.apimd .important > .mdalert {
+  color: var(--accent);
+}
+.apimd .warn > .mdalert {
+  color: var(--amber);
+}
+.apimd .danger > .mdalert {
+  color: var(--red);
+}
+.apimdtable {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.apimd table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  overflow-wrap: normal;
+}
+.apimd th {
+  padding: 6px 10px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--mute);
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.apimd td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.apimd tbody tr:nth-child(2n) td {
+  background: var(--panel);
+}
+.apimd tr:last-child td {
+  border-bottom: 0;
+}
+.apimd .al {
+  text-align: left;
+}
+.apimd .ac {
+  text-align: center;
+}
+.apimd .ar {
+  text-align: right;
+}
+.apimd img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  border-radius: 6px;
+}
+.apimd .mdimgalt,
+.apimd .mdimglink {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px dashed var(--glassline);
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.apimd .mdimgalt {
+  color: var(--mute);
+}
+.edmd {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--fg);
+}
+.edmd .h1,
+.edmd .h2,
+.edmd .h3,
+.edmd .h4,
+.edmd .h5,
+.edmd .h6 {
+  margin-top: 10px;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+.edmd .h1 {
+  font-size: 28px;
+  font-weight: 650;
+  padding-bottom: 8px;
+}
+.edmd .h2 {
+  font-size: 21px;
+  padding-bottom: 6px;
+}
+.edmd .h3 {
+  font-size: 17px;
+}
+.edmd .h4 {
+  font-size: 15px;
+}
+.edmd .h5 {
+  font-size: 14px;
+}
+.edmd .h6 {
+  font-size: 13px;
+  color: var(--mute);
+}
+.edmd > :first-child {
+  margin-top: 0;
+}
+.edmd code {
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.edmd pre {
+  padding: 14px 16px;
+  border-radius: 10px;
+}
+.edmd pre code {
+  padding: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.edmd ul,
+.edmd ol {
+  gap: 4px;
+  padding-left: 26px;
+}
+.edmd li.task > input {
+  margin-left: -23px;
+  vertical-align: -1.5px;
+}
+.edmd blockquote {
+  gap: 10px;
+  padding: 2px 0 2px 16px;
+  border-left-width: 4px;
+  color: var(--soft);
+}
+.edmd blockquote.info,
+.edmd blockquote.tip,
+.edmd blockquote.important,
+.edmd blockquote.warn,
+.edmd blockquote.danger {
+  padding: 10px 16px;
+}
+.edmd hr {
+  height: 2px;
+  margin: 6px 0;
+  border-radius: 1px;
+}
+.edmd table {
+  font-size: 13px;
+}
+.edmd th,
+.edmd td {
+  padding: 8px 13px;
+}
+.edmd th {
+  color: var(--white);
+}
+.edmd img {
+  border-radius: 8px;
+}

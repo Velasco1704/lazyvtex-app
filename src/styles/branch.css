@@ -1,0 +1,65 @@
+:root {
+  --bline: rgba(255, 255, 255, 0.14);
+}
+.branch {
+  position: relative;
+}
+.bsvg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.bsvg path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bsvg .base {
+  stroke: var(--bline);
+}
+.bsvg .reach {
+  stroke: var(--accent);
+}
+.envs {
+  position: relative;
+}
+.bmark {
+  position: absolute;
+  left: 0;
+  width: 2px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 0 2px 2px 0;
+  background: var(--accent);
+  pointer-events: none;
+}
+.etree.branch {
+  margin: 2px 0 8px;
+  border-left: 0;
+}
+.etree.branch > .akids.twigs {
+  margin: 0;
+}
+.akids.branch {
+  margin: 1px 0 3px;
+}
+.hlist.branch {
+  margin: 1px 0 2px;
+  border-left: 0;
+}
+.grpbody.branch {
+  margin: 4px 0 6px;
+  border-left: 0;
+}
+[data-shut] {
+  display: none;
+}
+[data-shut].closing {
+  display: flow-root;
+  overflow: clip;
+}

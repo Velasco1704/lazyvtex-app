@@ -1,0 +1,187 @@
+.menu {
+  overscroll-behavior: contain;
+}
+.menu:focus,
+.menu:focus-visible {
+  outline: none;
+}
+.menu.sub {
+  min-width: 180px;
+}
+#menu-root > .menu[data-align='end'] {
+  transform-origin: top right;
+}
+#menu-root > .menu[data-side='top'] {
+  transform-origin: bottom left;
+}
+#menu-root > .menu[data-side='top'][data-align='end'] {
+  transform-origin: bottom right;
+}
+#menu-root > .menu[data-side='top'].enter {
+  animation-name: menuin-up;
+}
+#menu-root > .menu.sub {
+  transform-origin: top left;
+}
+#menu-root > .menu.sub[data-side='left'] {
+  transform-origin: top right;
+}
+#menu-root > .menu.sub.enter {
+  animation: menuin-side 0.16s var(--ease);
+}
+@keyframes menuin-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+}
+@keyframes menuin-side {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.menu .mi {
+  text-align: start;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color 0.12s ease;
+}
+.menu .mi:focus,
+.menu .mi.open {
+  color: #fff;
+}
+.menu.pointing .mi:focus-visible {
+  outline: none;
+}
+.menu .mi.red,
+.menu .mi.red:hover,
+.menu .mi.red:focus {
+  color: var(--red);
+}
+.menu .mi.open:not(:focus) {
+  background: rgba(255, 255, 255, 0.08);
+}
+.menu .mi[aria-checked='true'] {
+  background: transparent;
+  color: var(--white);
+  font-weight: 500;
+}
+.menu .mi[aria-disabled='true'],
+.menu .mi[aria-disabled='true']:hover,
+.menu .mi[aria-disabled='true']:focus {
+  color: color-mix(in srgb, var(--mute) 55%, transparent);
+  cursor: default;
+}
+.menu .mi[aria-disabled='true']:active {
+  background-color: transparent;
+}
+.menu .mi.rich {
+  min-height: 44px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.menu .mico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  color: var(--mute);
+  transition: color 0.12s ease;
+}
+.menu .mi:hover .mico,
+.menu .mi:focus .mico,
+.menu .mi.open .mico {
+  color: var(--fg);
+}
+.menu .mi.red .mico {
+  color: var(--red);
+}
+.menu .mi[aria-disabled='true'] .mico {
+  color: var(--mute);
+  opacity: 0.5;
+}
+.menu .mtext {
+  display: grid;
+  gap: 1px;
+}
+.menu .mdesc {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--mute);
+}
+.menu .mi[aria-disabled='true'] .mdesc {
+  color: inherit;
+}
+.menu .mi .mkey {
+  flex: none;
+  margin-left: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--mute) 80%, transparent);
+}
+.menu .mi[aria-disabled='true'] .mkey {
+  color: inherit;
+}
+.menu .mtick,
+.menu .mmore {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+.menu .mtick {
+  color: var(--accent);
+}
+.menu .mmore {
+  color: var(--mute);
+}
+.menu .mtick path {
+  stroke-dasharray: 1;
+  animation: menutick 0.28s 0.04s var(--ease) both;
+}
+@keyframes menutick {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.menu > .ghi:not(.jump) {
+  transition:
+    translate 0.18s var(--ease),
+    height 0.18s var(--ease),
+    width 0.18s var(--ease),
+    opacity 0.12s ease,
+    background-color 0.12s ease;
+}
+.menu > .ghi.danger {
+  background: color-mix(in srgb, var(--red) 14%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu-root > .menu.enter,
+  .menu .mtick path {
+    animation: none;
+  }
+  .menu .mi,
+  .menu .mico,
+  .menu > .ghi:not(.jump) {
+    transition: none;
+  }
+}

@@ -1,0 +1,415 @@
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t2: 0.16s;
+  --t3: 0.26s;
+  --r-sm: 8px;
+  --r: 10px;
+  --r-lg: 14px;
+  --r-xl: 16px;
+  --edge: rgba(255, 255, 255, 0.1);
+  --edge-hover: rgba(255, 255, 255, 0.17);
+  --edge-focus: rgba(255, 255, 255, 0.3);
+  --tray: #0f1113;
+  --shadow-pop:
+    0 0 0 1px rgba(255, 255, 255, 0.04), 0 18px 40px -12px rgba(0, 0, 0, 0.7), 0 4px 12px -4px rgba(0, 0, 0, 0.4);
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ring) 80%, transparent);
+  outline-offset: 2px;
+}
+.menu .mi:focus-visible,
+.palette .pi:focus-visible,
+.snode:focus-visible,
+.anode:focus-visible,
+.env:focus-visible,
+.seg button:focus-visible,
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.btn {
+  border-radius: var(--r);
+  letter-spacing: -0.01em;
+}
+.btn.sm {
+  border-radius: 9px;
+}
+.btn.big {
+  border-radius: 12px;
+}
+.btn:active:not(:disabled) {
+  scale: 0.97;
+}
+.btn:disabled {
+  opacity: 0.4;
+}
+.iconbtn,
+.star,
+.job .x {
+  border-radius: 9px;
+}
+.iconbtn.xs {
+  border-radius: 7px;
+}
+.iconbtn:active:not(:disabled) {
+  scale: 0.94;
+}
+.branchbtn,
+.chipbtn,
+.pillbtn {
+  border-radius: var(--r-sm);
+}
+
+.dialog {
+  border-radius: var(--r-xl);
+  box-shadow:
+    0 0 0 4px var(--tray),
+    0 0 0 5px rgba(255, 255, 255, 0.05),
+    0 24px 56px -12px rgba(0, 0, 0, 0.7);
+}
+.dialog.wide {
+  border-radius: var(--r-xl);
+}
+.dialog h2 {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.overlay.enter {
+  animation: fadein 0.18s ease;
+}
+.overlay.enter > * {
+  animation: popin 0.26s var(--ease);
+}
+@keyframes popin {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+.menu {
+  padding: 5px;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-pop);
+}
+.menu .mi {
+  padding: 4px 10px;
+  gap: 9px;
+  border-radius: 9px;
+}
+.menu .sep {
+  margin: 5px 4px;
+}
+.palette {
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-pop);
+}
+.palette .pi {
+  border-radius: 9px;
+}
+#menu-root > .enter {
+  animation: menuin 0.22s var(--ease);
+}
+@keyframes menuin {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+}
+
+.tip {
+  gap: 8px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--onprimary);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  box-shadow:
+    0 8px 20px -8px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  animation: tipin 0.16s var(--ease);
+}
+.tip code,
+.tip kbd {
+  padding: 0 5px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+  color: rgba(0, 0, 0, 0.62);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+kbd {
+  border: 0;
+  border-radius: 5px;
+  padding: 1px 5px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.11),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  color: var(--soft);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    box-shadow 0.16s ease,
+    scale 0.16s var(--ease);
+}
+input[type='checkbox']:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+}
+input[type='checkbox']:active:not(:disabled) {
+  scale: 0.9;
+}
+input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--onprimary);
+  border-width: 0 1.8px 1.8px 0;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.26s var(--ease) 0.04s;
+}
+input[type='checkbox']:checked {
+  background: var(--primary);
+  box-shadow: none;
+}
+input[type='checkbox']:checked::after {
+  clip-path: inset(0);
+}
+input[type='checkbox']:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+input[type='checkbox'].switch {
+  width: 32px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+}
+input[type='checkbox'].switch:hover {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+input[type='checkbox'].switch:active:not(:disabled) {
+  scale: none;
+}
+input[type='checkbox'].switch::after {
+  left: 2px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transform: none;
+  clip-path: none;
+  transition:
+    translate 0.26s var(--ease),
+    width 0.16s var(--ease),
+    background-color 0.2s ease;
+}
+input[type='checkbox'].switch:active:not(:disabled)::after {
+  width: 17px;
+}
+input[type='checkbox'].switch:checked {
+  background: var(--primary);
+}
+input[type='checkbox'].switch:checked:hover {
+  background: #fff;
+}
+input[type='checkbox'].switch:checked::after {
+  translate: 12px 0;
+  background: var(--onprimary);
+  box-shadow: none;
+}
+input[type='checkbox'].switch:checked:active:not(:disabled)::after {
+  translate: 11px 0;
+}
+input[type='checkbox'].switch:disabled {
+  opacity: 0.5;
+}
+
+.dialog input.t,
+.mdin,
+.mdarea,
+.setselect {
+  border-radius: var(--r);
+  border-color: var(--edge);
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+.dialog input.t:hover,
+.mdin:hover,
+.mdarea:hover,
+.setselect:hover {
+  border-color: var(--edge-hover);
+}
+.dialog input.t:focus,
+.mdin:focus-visible,
+.mdarea:focus-visible,
+.setselect:focus-visible {
+  outline: 0;
+  border-color: var(--edge-focus);
+}
+
+.seg {
+  padding: 3px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--tray);
+}
+.seg button {
+  border-radius: var(--r-sm);
+  font-weight: 500;
+}
+.seg button.on {
+  background: var(--sel);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+  font-weight: 600;
+}
+.seg button:active:not(:disabled),
+.tab:active {
+  scale: 0.97;
+}
+.tab {
+  border-radius: var(--r-sm);
+}
+
+.spin {
+  animation-duration: 0.75s;
+  animation-timing-function: linear;
+}
+.toast {
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-pop);
+}
+@media (prefers-reduced-motion: reduce) {
+  input[type='checkbox'],
+  input[type='checkbox']::after {
+    transition: none;
+  }
+}
+
+.seg,
+.tabscroll,
+.rphead,
+.palette .list,
+.wlist,
+[data-glide] {
+  position: relative;
+  isolation: isolate;
+}
+.menu {
+  isolation: isolate;
+}
+.gpill {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.glides > .on,
+.glides > [aria-selected='true'] {
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+.ghi {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 0.18s ease,
+    height 0.18s ease,
+    width 0.18s ease,
+    opacity 0.12s ease;
+}
+.ghi.show {
+  opacity: 1;
+}
+.ghi.jump {
+  transition: none;
+}
+.menu.glides .mi:hover {
+  background: transparent;
+}
+
+.tip.instant {
+  animation: none;
+}
+
+.tag {
+  padding: 0 7px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--soft);
+  font: 500 11px/16px var(--sans);
+  letter-spacing: 0;
+}
+.tag.prod {
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+  color: var(--amber);
+}
+.tag.live {
+  background: color-mix(in srgb, var(--red) 16%, transparent);
+  color: var(--red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mute:has(> .spin) {
+    background: linear-gradient(100deg, var(--mute) 30%, var(--white) 50%, var(--mute) 70%) 0 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 2s linear infinite;
+  }
+}
+@keyframes sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}

@@ -1,0 +1,501 @@
+.dt {
+  --dt-bg: var(--bg);
+  --dt-head: var(--bar);
+  --dt-grid: rgba(255, 255, 255, 0.06);
+  --dt-ring: color-mix(in srgb, var(--accent) 32%, transparent);
+  --dt-check: 36px;
+  --dt-row: 30px;
+  --dt-violet: #b9aaff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 4px;
+  border-radius: var(--r-xl);
+  background: var(--tray);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.dt.mdtablewrap {
+  overflow: visible;
+  max-height: none;
+  border: 0;
+  border-radius: var(--r-xl);
+}
+.dt-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 4px 4px 10px;
+}
+.dt-icon {
+  display: inline-flex;
+  color: var(--mute);
+}
+.dt .dt-title {
+  margin: 0;
+  overflow: hidden;
+  color: var(--soft);
+  font: 500 12.5px/18px var(--sans);
+  letter-spacing: -0.005em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dt-note {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mute);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dt-tools {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1px;
+}
+.dt-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: var(--mute);
+  transition:
+    background-color var(--t2) ease,
+    color var(--t2) ease,
+    scale var(--t2) var(--ease);
+}
+.dt-tool:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--white);
+}
+.dt-tool:active:not(:disabled) {
+  scale: 0.94;
+}
+.dt-tool:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dt-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--dt-bg);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.dt-scroll {
+  max-height: var(--dt-max, 46vh);
+  overflow: auto;
+  overscroll-behavior-x: contain;
+}
+.dt-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 12px;
+  line-height: 20px;
+}
+.dt-grid th,
+.dt-grid td {
+  height: var(--dt-row);
+  padding: 0;
+  border-right: 1px solid var(--dt-grid);
+  border-bottom: 1px solid var(--dt-grid);
+  background-color: var(--dt-bg);
+  background-image: linear-gradient(var(--dt-wash, transparent), var(--dt-wash, transparent));
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+.dt-grid tr > :last-child {
+  border-right: 0;
+}
+.dt-grid tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.dt-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background-color: var(--dt-head);
+  color: var(--mute);
+  font-weight: 500;
+  transition: box-shadow var(--t2) ease;
+}
+.dt-grid thead th[aria-sort='ascending'],
+.dt-grid thead th[aria-sort='descending'] {
+  color: var(--fg);
+}
+.dt-dropped thead th {
+  box-shadow: 0 8px 12px -8px rgba(0, 0, 0, 0.7);
+}
+.dt-grid .dt-check {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  text-align: center;
+}
+.dt-grid .dt-c0 {
+  position: sticky;
+  left: var(--dt-check);
+  z-index: 2;
+}
+.dt-grid thead .dt-check,
+.dt-grid thead .dt-c0 {
+  z-index: 4;
+}
+.dt-check input {
+  display: block;
+  margin: 0 auto;
+}
+.dt-c0::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -9px;
+  bottom: -1px;
+  width: 8px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.3), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t2) ease;
+}
+.dt-shifted .dt-c0::after {
+  opacity: 1;
+}
+
+.dt-sort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: calc(var(--dt-row) - 1px);
+  padding: 0 10px;
+  color: inherit;
+  font: inherit;
+  transition:
+    background-color var(--t2) ease,
+    color var(--t2) ease;
+}
+.dt-sort:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fg);
+}
+.dt-sort:focus-visible {
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+.dt-colicon {
+  display: inline-flex;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+.dt-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dt-arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--mute);
+  opacity: 0;
+  transition:
+    opacity var(--t2) ease,
+    color var(--t2) ease,
+    rotate var(--t3) var(--ease);
+}
+.dt-sort:hover .dt-arrow,
+.dt-sort:focus-visible .dt-arrow {
+  opacity: 0.55;
+}
+.dt-grid th[aria-sort='ascending'] .dt-arrow,
+.dt-grid th[aria-sort='descending'] .dt-arrow {
+  color: var(--accent);
+  opacity: 1;
+}
+.dt-grid th[aria-sort='descending'] .dt-arrow {
+  rotate: 180deg;
+}
+th.dt-t-number .dt-sort {
+  justify-content: flex-end;
+}
+th.dt-t-number .dt-arrow {
+  order: -1;
+  margin-left: 0;
+}
+
+.dt-row:hover {
+  --dt-wash: rgba(255, 255, 255, 0.025);
+}
+.dt-row.dt-picked {
+  --dt-wash: rgba(255, 255, 255, 0.045);
+}
+.dt-row[aria-current='true'] {
+  --dt-wash: rgba(255, 255, 255, 0.06);
+}
+.dt-row[aria-current='true'] > .dt-check {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.dt-row[aria-current='true'] .dt-v {
+  color: var(--white);
+}
+.dt-grid:focus-within {
+  --dt-ring: var(--accent);
+}
+.dt-cell {
+  position: relative;
+  color: var(--soft);
+  cursor: cell;
+  outline: 0;
+  box-shadow:
+    inset 0 var(--et, 0px) 0 0 var(--dt-ring),
+    inset 0 calc(0px - var(--eb, 0px)) 0 0 var(--dt-ring),
+    inset var(--el, 0px) 0 0 0 var(--dt-ring),
+    inset calc(0px - var(--er, 0px)) 0 0 0 var(--dt-ring);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dt-cell:focus-visible {
+  border-radius: 0;
+  outline: 0;
+}
+.dt-cell[aria-selected='true'] {
+  --dt-wash: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+.dt-et {
+  --et: 1px;
+}
+.dt-er {
+  --er: 1px;
+}
+.dt-eb {
+  --eb: 1px;
+}
+.dt-el {
+  --el: 1px;
+}
+.dt-cell.dt-act {
+  --dt-wash: transparent;
+  box-shadow: inset 0 0 0 2px var(--dt-ring);
+}
+.dt-in {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 10px;
+}
+.dt-v {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dt-t-title .dt-v {
+  color: var(--fg);
+  font-weight: 500;
+}
+.dt-t-number .dt-in {
+  justify-content: flex-end;
+}
+.dt-t-number .dt-v,
+.dt-t-number .dt-input {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.dt-mono .dt-v,
+.dt-mono .dt-input {
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.dt-t-link .dt-v {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.2);
+  text-underline-offset: 3px;
+}
+.dt-logo {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.dt-open {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  border-radius: 5px;
+  color: var(--mute);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--t2) ease,
+    background-color var(--t2) ease,
+    color var(--t2) ease;
+}
+.dt-row:hover .dt-open,
+.dt-act .dt-open,
+.dt-open:focus-visible {
+  opacity: 1;
+}
+.dt-open:hover {
+  background: var(--hover);
+  color: var(--white);
+}
+.dt-tag {
+  --tone: var(--soft);
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 15%, transparent);
+  color: var(--tone);
+  font: 500 11px/18px var(--sans);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dt-tag[data-tone='gray'] {
+  background: rgba(255, 255, 255, 0.07);
+}
+.dt-tag[data-tone='blue'] {
+  --tone: var(--blue);
+}
+.dt-tag[data-tone='violet'] {
+  --tone: var(--dt-violet);
+}
+.dt-tag[data-tone='pink'] {
+  --tone: var(--red);
+}
+.dt-tag[data-tone='green'] {
+  --tone: var(--green);
+}
+.dt-tag[data-tone='amber'] {
+  --tone: var(--amber);
+}
+.dt-none td {
+  height: 64px;
+  color: var(--mute);
+  text-align: center;
+}
+
+.dt-cell.dt-editing {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.dt-typing .dt-in {
+  visibility: hidden;
+}
+.dt-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--dt-bg);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--white);
+  font: inherit;
+  outline: 0;
+}
+.dt-pickhost {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.dt-pick {
+  position: absolute;
+  z-index: 20;
+  max-height: 240px;
+  overflow: auto;
+  padding: 5px;
+  border-radius: var(--r-lg);
+  background: var(--pop);
+  box-shadow: var(--shadow-pop);
+  outline: 0;
+}
+.dt-pick.enter {
+  animation: dt-drop 0.18s var(--ease);
+}
+@keyframes dt-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+.dt-opt {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color var(--t1) ease;
+}
+.dt-opt:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.dt-opt[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.09);
+}
+.dt-foot {
+  border-top: 1px solid var(--dt-grid);
+}
+.dt-add {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: var(--dt-row);
+  padding: 0 10px;
+  color: var(--mute);
+  font-size: 12px;
+  transition:
+    background-color var(--t2) ease,
+    color var(--t2) ease;
+}
+.dt-add:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fg);
+}
+.dt-add:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0 0 12px 12px;
+}
+
+@media (max-width: 720px) {
+  .dt-grid .dt-c0 {
+    position: relative;
+    left: auto;
+  }
+  .dt-grid thead .dt-c0 {
+    position: sticky;
+    z-index: 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt *,
+  .dt *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
