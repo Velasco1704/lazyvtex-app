@@ -1,0 +1,165 @@
+export type HighlightToken = readonly [cls: string, text: string];
+export interface HighlightRules {
+  readonly re: RegExp;
+  readonly map: (m: RegExpExecArray) => readonly HighlightToken[];
+}
+export interface Lang {
+  readonly name: string;
+  readonly rules: HighlightRules | null;
+}
+const HTML_ESCAPES: Readonly<Record<string, string>> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
+const escHtml = (t: string): string => t.replace(/[&<>]/g, (c) => HTML_ESCAPES[c] ?? c);
+const JS_WORDS =
+  'import|export|from|default|const|let|var|function|return|if|else|for|while|do|switch|case|break|continue|new|class|extends|super|this|typeof|instanceof|in|of|async|await|try|catch|finally|throw|type|interface|enum|implements|as|readonly|public|private|protected|static|void|delete|yield';
+const GQL_WORDS =
+  'type|query|mutation|subscription|input|enum|interface|fragment|on|schema|scalar|directive|extend|implements|union';
+const STR = '"(?:[^"\\\\\\n]|\\\\.)*"',
+  STR1 = "'(?:[^'\\\\\\n]|\\\\.)*'";
+const json: HighlightRules = {
+  re: new RegExp(
+    '(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)|(' +
+      STR +
+      ')(\\s*:)?|(-?\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b)|\\b(true|false|null)\\b|([,:])',
+    'g',
+  ),
+  map: (m) =>
+    m[1]
+      ? [['c', m[1]]]
+      : m[2]
+        ? m[3]
+          ? [
+              ['k', m[2]],
+              ['p', m[3]],
+            ]
+          : [['s', m[2]]]
+        : m[4]
+          ? [['n', m[4]]]
+          : m[5]
+            ? [['l', m[5]]]
+            : [['p', m[6] ?? '']],
+};
+const js: HighlightRules = {
+  re: new RegExp(
+    '(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)|(' +
+      STR +
+      '|' +
+      STR1 +
+      '|`(?:[^`\\\\]|\\\\.)*`)|\\b(' +
+      JS_WORDS +
+      ')\\b|\\b(true|false|null|undefined|NaN)\\b|\\b(\\d+(?:\\.\\d+)?)\\b',
+    'g',
+  ),
+  map: (m) => [[m[1] ? 'c' : m[2] ? 's' : m[3] ? 'w' : m[4] ? 'l' : 'n', m[0]]],
+};
+const css: HighlightRules = {
+  re: new RegExp(
+    '(\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*)|(' +
+      STR +
+      '|' +
+      STR1 +
+      ')|(@[\\w-]+)|([\\w-]+)(\\s*:)(?=[^{}]*;|[^{}]*})|(#[0-9a-fA-F]{3,8}\\b|-?\\b\\d+(?:\\.\\d+)?(?:px|rem|em|%|vh|vw|s|ms|deg|fr)?)',
+    'g',
+  ),
+  map: (m) =>
+    m[1]
+      ? [['c', m[1]]]
+      : m[2]
+        ? [['s', m[2]]]
+        : m[3]
+          ? [['w', m[3]]]
+          : m[4]
+            ? [
+                ['k', m[4]],
+                ['p', m[5] ?? ''],
+              ]
+            : [['n', m[6] ?? '']],
+};
+const gql: HighlightRules = {
+  re: new RegExp(
+    '(#[^\\n]*)|("""[\\s\\S]*?"""|' +
+      STR +
+      ')|\\b(' +
+      GQL_WORDS +
+      ')\\b|(@\\w+|\\$\\w+)|\\b(true|false|null)\\b|\\b(\\d+(?:\\.\\d+)?)\\b',
+    'g',
+  ),
+  map: (m) => [[m[1] ? 'c' : m[2] ? 's' : m[3] ? 'w' : m[4] ? 'l' : m[5] ? 'l' : 'n', m[0]]],
+};
+const yaml: HighlightRules = {
+  re: new RegExp(
+    '(#[^\\n]*)|^(\\s*(?:-\\s+)?)([\\w.\\-/@]+)(:)(?=\\s|$)|(' +
+      STR +
+      '|' +
+      STR1 +
+      ')|\\b(true|false|null|yes|no)\\b|\\b(\\d+(?:\\.\\d+)?)\\b',
+    'gm',
+  ),
+  map: (m) =>
+    m[1]
+      ? [['c', m[1]]]
+      : m[3]
+        ? [
+            ['', m[2] ?? ''],
+            ['k', m[3]],
+            ['p', m[4] ?? ''],
+          ]
+        : m[5]
+          ? [['s', m[5]]]
+          : m[6]
+            ? [['l', m[6]]]
+            : [['n', m[7] ?? '']],
+};
+const md: HighlightRules = {
+  re: /^(#{1,6} [^\n]*)|(`[^`\n]+`)|(\[[^\]\n]*\]\([^)\n]*\))/gm,
+  map: (m) => [[m[1] ? 'k' : m[2] ? 's' : 'l', m[0]]],
+};
+const html: HighlightRules = {
+  re: new RegExp('(<!--[\\s\\S]*?-->)|(<\\/?[A-Za-z][\\w:-]*|\\/?>)|(' + STR + '|' + STR1 + ')', 'g'),
+  map: (m) => [[m[1] ? 'c' : m[2] ? 'w' : 's', m[0]]],
+};
+const LANGS: Readonly<Record<string, readonly [name: string, rules: HighlightRules]>> = {
+  json: ['JSON', json],
+  jsonc: ['JSON with Comments', json],
+  js: ['JavaScript', js],
+  jsx: ['JavaScript JSX', js],
+  mjs: ['JavaScript', js],
+  cjs: ['JavaScript', js],
+  ts: ['TypeScript', js],
+  tsx: ['TypeScript JSX', js],
+  css: ['CSS', css],
+  scss: ['SCSS', css],
+  less: ['Less', css],
+  graphql: ['GraphQL', gql],
+  gql: ['GraphQL', gql],
+  yml: ['YAML', yaml],
+  yaml: ['YAML', yaml],
+  md: ['Markdown', md],
+  html: ['HTML', html],
+  svg: ['SVG', html],
+  xml: ['XML', html],
+};
+export function langOf(path: string | null | undefined): Lang {
+  const m = /\.([A-Za-z0-9]+)$/.exec(path || '');
+  const l = m && LANGS[(m[1] ?? '').toLowerCase()];
+  return l ? { name: l[0], rules: l[1] } : { name: 'Plain text', rules: null };
+}
+export function highlight(text: string, lang: Lang | null | undefined): string {
+  const rules = lang && lang.rules;
+  if (!rules) return escHtml(text);
+  const re = rules.re;
+  re.lastIndex = 0;
+  let out = '',
+    last = 0,
+    m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (!m[0].length) {
+      re.lastIndex++;
+      continue;
+    }
+    out += escHtml(text.slice(last, m.index));
+    for (const [cls, t] of rules.map(m))
+      out += cls ? '<span class="t' + cls + '">' + escHtml(t) + '</span>' : escHtml(t);
+    last = m.index + m[0].length;
+  }
+  return out + escHtml(text.slice(last));
+}

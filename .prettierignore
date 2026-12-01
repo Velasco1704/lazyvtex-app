@@ -1,0 +1,4 @@
+macos/
+ThirdParty/
+package-lock.json
+*.md
